@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEON TETRIS — Arcade Block Puzzle</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="top-bar">
+      <div class="brand">NEON <span>TETRIS</span></div>
+      <div class="top-actions">
+        <a href="../../index.html" class="icon-btn nav-link">← HUB</a>
+        <button id="mute-btn" class="icon-btn active">SFX: ON</button>
+        <button id="pause-btn" class="icon-btn">PAUSE</button>
+      </div>
+    </header>
+
+    <main class="cabinet">
+      <!-- Left Column: Hold + Controls -->
+      <aside class="side-col">
+        <div class="card">
+          <div class="card-title">HOLD [C / SHIFT]</div>
+          <canvas id="hold-canvas" width="128" height="104"></canvas>
+        </div>
+
+        <div class="card controls-card">
+          <div class="card-title">CONTROLS</div>
+          <ul class="controls-list">
+            <li><kbd>← → / A D</kbd><span>Move</span></li>
+            <li><kbd>↑ / X</kbd><span>Rotate CW</span></li>
+            <li><kbd>Z</kbd><span>Rotate CCW</span></li>
+            <li><kbd>↓ / S</kbd><span>Soft Drop</span></li>
+            <li><kbd>Space</kbd><span>Hard Drop</span></li>
+            <li><kbd>C / Shift</kbd><span>Hold Piece</span></li>
+            <li><kbd>P / Esc</kbd><span>Pause</span></li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Center Playfield -->
+      <section class="board-wrap">
+        <canvas id="board-canvas" width="320" height="640"></canvas>
+
+        <div id="callout" class="callout hidden">TETRIS!</div>
+
+        <!-- Title / Start Overlay -->
+        <div id="start-overlay" class="board-overlay">
+          <div class="overlay-eyebrow">GUIDELINE ARCADE</div>
+          <h2>READY TO STACK</h2>
+          <p class="overlay-sub">7-bag randomizer, SRS wall kicks, ghost preview, hold queue &amp; combo multipliers.</p>
+          <div class="best-line">BEST SCORE: <strong id="best-score-start">0</strong></div>
+          <button id="start-btn" class="primary-btn">START GAME</button>
+        </div>
+
+        <!-- Pause Overlay -->
+        <div id="pause-overlay" class="board-overlay hidden">
+          <div class="overlay-eyebrow">PAUSED</div>
+          <h2>GAME ON HOLD</h2>
+          <button id="resume-btn" class="primary-btn">RESUME</button>
+          <button id="restart-pause-btn" class="secondary-btn">RESTART</button>
+        </div>
+
+        <!-- Game Over Overlay -->
+        <div id="gameover-overlay" class="board-overlay hidden">
+          <div class="overlay-eyebrow danger">TOP OUT</div>
+          <h2>GAME OVER</h2>
+          <div class="go-stats">
+            <div><span>SCORE</span><strong id="final-score">0</strong></div>
+            <div><span>LINES</span><strong id="final-lines">0</strong></div>
+          </div>
+          <div id="new-record-badge" class="record-badge hidden">NEW HIGH SCORE!</div>
+          <button id="retry-btn" class="primary-btn">PLAY AGAIN</button>
+        </div>
+      </section>
+
+      <!-- Right Column: Next Queue + Stats -->
+      <aside class="side-col">
+        <div class="card">
+          <div class="card-title">NEXT</div>
+          <canvas id="next-canvas" width="128" height="270"></canvas>
+        </div>
+
+        <div class="card stats-card">
+          <div class="stat-row"><span>SCORE</span><strong id="score-val">0</strong></div>
+          <div class="stat-row"><span>BEST</span><strong id="best-val">0</strong></div>
+          <div class="stat-row"><span>LEVEL</span><strong id="level-val">1</strong></div>
+          <div class="stat-row"><span>LINES</span><strong id="lines-val">0</strong></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module" src="src/game.js"></script>
+</body>
+</html>

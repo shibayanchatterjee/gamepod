@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEON VANGUARD — Arcade Space Survivor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Top HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-left">
+        <div class="stat-group">
+          <div class="stat-label">HULL</div>
+          <div class="bar-track hull-track">
+            <div id="hull-bar" class="bar-fill hull-fill"></div>
+            <span id="hull-text" class="bar-text">100 / 100</span>
+          </div>
+        </div>
+        <div class="stat-group">
+          <div class="stat-label">NOVA [E / RMB]</div>
+          <div class="bar-track nova-track">
+            <div id="nova-bar" class="bar-fill nova-fill"></div>
+            <span id="nova-text" class="bar-text">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div id="wave-badge">WAVE 1</div>
+        <div id="timer-display">00:00</div>
+        <div id="xp-track" class="bar-track xp-track">
+          <div id="xp-bar" class="bar-fill xp-fill"></div>
+          <span id="level-text" class="bar-text">LVL 1</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="score-box">
+          <div class="stat-label">SCORE</div>
+          <div id="score-display" class="score-value">0</div>
+          <div id="combo-display" class="combo-badge hidden">x1.0</div>
+        </div>
+        <div class="hud-actions">
+          <button id="autoaim-btn" class="icon-btn" title="Toggle Auto-Aim [Q]">AIM: MANUAL</button>
+          <button id="mute-btn" class="icon-btn" title="Toggle Sound [M]">SFX: ON</button>
+          <button id="pause-btn" class="icon-btn" title="Pause [Esc / P]">PAUSE</button>
+        </div>
+      </div>
+
+      <!-- Boss Bar -->
+      <div id="boss-hud" class="boss-hud hidden">
+        <div id="boss-name" class="boss-name">DREADNOUGHT CORE</div>
+        <div class="bar-track boss-track">
+          <div id="boss-bar" class="bar-fill boss-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Title Screen -->
+    <div id="title-screen" class="overlay">
+      <div class="panel hero-panel">
+        <div class="eyebrow">2D ARCADE TWIN-STICK SURVIVOR</div>
+        <h1 class="game-title">NEON <span>VANGUARD</span></h1>
+        <p class="subtitle">
+          Pilot an experimental interceptor through escalating alien swarms.
+          Collect plasma shards, draft weapon augments, and survive the Dreadnought waves.
+        </p>
+
+        <div class="controls-grid">
+          <div class="control-item"><kbd>W A S D</kbd> / <kbd>Arrows</kbd><span>Thrust</span></div>
+          <div class="control-item"><kbd>Mouse</kbd> + <kbd>Click</kbd><span>Aim &amp; Fire</span></div>
+          <div class="control-item"><kbd>Space</kbd> / <kbd>Shift</kbd><span>Phase Dash</span></div>
+          <div class="control-item"><kbd>E</kbd> / <kbd>Right-Click</kbd><span>EMP Nova</span></div>
+          <div class="control-item"><kbd>Q</kbd><span>Auto-Aim Toggle</span></div>
+          <div class="control-item"><kbd>P</kbd> / <kbd>Esc</kbd><span>Pause</span></div>
+        </div>
+
+        <div class="high-score-banner">
+          BEST SCORE: <strong id="best-score-title">0</strong>
+          <span class="sep">|</span>
+          BEST WAVE: <strong id="best-wave-title">1</strong>
+        </div>
+
+        <div class="btn-stack">
+          <button id="start-btn" class="primary-btn">LAUNCH MISSION</button>
+          <a href="../../index.html" class="secondary-btn nav-link">← ARCADE HUB</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Upgrade Draft Modal -->
+    <div id="upgrade-screen" class="overlay hidden">
+      <div class="panel upgrade-panel">
+        <div class="eyebrow">SYSTEM UPGRADE READY</div>
+        <h2 id="upgrade-heading">LEVEL 2 REACHED</h2>
+        <p class="subtitle">Select one augment module to install</p>
+        <div id="upgrade-cards" class="upgrade-cards"></div>
+      </div>
+    </div>
+
+    <!-- Pause Modal -->
+    <div id="pause-screen" class="overlay hidden">
+      <div class="panel compact-panel">
+        <div class="eyebrow">SIMULATION PAUSED</div>
+        <h2>SYSTEMS ON STANDBY</h2>
+        <div class="btn-stack">
+          <button id="resume-btn" class="primary-btn">RESUME</button>
+          <button id="restart-pause-btn" class="secondary-btn">RESTART RUN</button>
+          <button id="quit-btn" class="secondary-btn">RETURN TO TITLE</button>
+          <a href="../../index.html" class="secondary-btn nav-link">← ARCADE HUB</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div id="gameover-screen" class="overlay hidden">
+      <div class="panel compact-panel">
+        <div class="eyebrow danger">HULL BREACHED</div>
+        <h2>MISSION TERMINATED</h2>
+        <div class="summary-grid">
+          <div class="summary-cell"><span>FINAL SCORE</span><strong id="final-score">0</strong></div>
+          <div class="summary-cell"><span>TIME SURVIVED</span><strong id="final-time">00:00</strong></div>
+          <div class="summary-cell"><span>WAVE REACHED</span><strong id="final-wave">1</strong></div>
+          <div class="summary-cell"><span>HOSTILES CLEARED</span><strong id="final-kills">0</strong></div>
+        </div>
+        <div id="new-record-badge" class="record-badge hidden">NEW HIGH SCORE!</div>
+        <div class="btn-stack">
+          <button id="retry-btn" class="primary-btn">DEPLOY AGAIN</button>
+          <button id="menu-btn" class="secondary-btn">MAIN MENU</button>
+          <a href="../../index.html" class="secondary-btn nav-link">← ARCADE HUB</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/game.js"></script>
+</body>
+</html>

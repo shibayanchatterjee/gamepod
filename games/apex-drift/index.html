@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APEX DRIFT — 2D Arcade Racing</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-top-left">
+        <div class="pill">
+          <span class="label">POS</span>
+          <strong id="pos-display">1st / 4</strong>
+        </div>
+        <div class="pill">
+          <span class="label">LAP</span>
+          <strong id="lap-display">1 / 3</strong>
+        </div>
+      </div>
+
+      <div class="hud-top-center">
+        <div class="timer-label">RACE TIME</div>
+        <div id="race-time" class="timer-value">00:00.00</div>
+        <div id="lap-time" class="sub-timer">LAP 00:00.00</div>
+      </div>
+
+      <div class="hud-top-right">
+        <button id="mute-btn" class="icon-btn active">SFX: ON</button>
+        <button id="pause-btn" class="icon-btn">PAUSE</button>
+      </div>
+
+      <!-- Bottom-right Speed & Nitro -->
+      <div class="hud-bottom-right">
+        <div class="speedo">
+          <span id="speed-value">0</span>
+          <small>KM/H</small>
+        </div>
+        <div class="nitro-group">
+          <div class="nitro-label">NITRO [SHIFT]</div>
+          <div class="nitro-track">
+            <div id="nitro-fill" class="nitro-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Countdown Banner -->
+      <div id="countdown-banner" class="countdown hidden">3</div>
+    </div>
+
+    <!-- Title Screen -->
+    <div id="title-screen" class="overlay">
+      <div class="panel hero-panel">
+        <div class="eyebrow">2D TOP-DOWN ARCADE RACER</div>
+        <h1 class="game-title">APEX <span>DRIFT</span></h1>
+        <p class="subtitle">
+          Slide through apexes to charge your Nitro, stay on the asphalt, and outrun 3 AI rivals across 3 laps.
+        </p>
+
+        <div class="track-picker">
+          <button class="track-btn selected" data-track="0">
+            <strong>MIDNIGHT CIRCUIT</strong>
+            <span>Fast sweepers &amp; wide hairpins</span>
+          </button>
+          <button class="track-btn" data-track="1">
+            <strong>SERPENT CANYON</strong>
+            <span>Technical chicanes &amp; tight S-bends</span>
+          </button>
+        </div>
+
+        <div class="controls-grid">
+          <div class="control-item"><kbd>W / ↑</kbd><span>Accelerate</span></div>
+          <div class="control-item"><kbd>S / ↓</kbd><span>Brake / Reverse</span></div>
+          <div class="control-item"><kbd>A D / ← →</kbd><span>Steer</span></div>
+          <div class="control-item"><kbd>Space</kbd><span>Drift (Charges Nitro)</span></div>
+          <div class="control-item"><kbd>Shift / N</kbd><span>Nitro Boost</span></div>
+          <div class="control-item"><kbd>R</kbd><span>Reset to Track</span></div>
+        </div>
+
+        <div class="best-banner">
+          BEST RACE: <strong id="best-race-time">--:--.--</strong>
+        </div>
+
+        <div class="btn-stack">
+          <button id="start-btn" class="primary-btn">START RACE</button>
+          <a href="../../index.html" class="secondary-btn nav-link">← ARCADE HUB</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pause Modal -->
+    <div id="pause-screen" class="overlay hidden">
+      <div class="panel compact-panel">
+        <div class="eyebrow">RACE PAUSED</div>
+        <h2>PIT LANE HOLD</h2>
+        <div class="btn-stack">
+          <button id="resume-btn" class="primary-btn">RESUME</button>
+          <button id="restart-pause-btn" class="secondary-btn">RESTART RACE</button>
+          <button id="quit-btn" class="secondary-btn">TRACK SELECT</button>
+          <a href="../../index.html" class="secondary-btn nav-link">← ARCADE HUB</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Finish Modal -->
+    <div id="finish-screen" class="overlay hidden">
+      <div class="panel compact-panel">
+        <div class="eyebrow">CHECKERED FLAG</div>
+        <h2 id="finish-place">1ST PLACE!</h2>
+        <div class="summary-grid">
+          <div class="summary-cell"><span>TOTAL TIME</span><strong id="final-total">00:00.00</strong></div>
+          <div class="summary-cell"><span>BEST LAP</span><strong id="final-best-lap">00:00.00</strong></div>
+        </div>
+        <div id="new-record-badge" class="record-badge hidden">NEW TRACK RECORD!</div>
+        <div class="btn-stack">
+          <button id="retry-btn" class="primary-btn">RACE AGAIN</button>
+          <button id="menu-btn" class="secondary-btn">TRACK SELECT</button>
+          <a href="../../index.html" class="secondary-btn nav-link">← ARCADE HUB</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/game.js"></script>
+</body>
+</html>
