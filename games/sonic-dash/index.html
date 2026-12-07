@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SONIC DASH — High-Speed Ring Runner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="game-canvas"></canvas>
+
+    <div id="hud" class="hidden">
+      <div class="hud-left">
+        <div class="pill"><span class="label">RINGS</span><strong id="rings-val">0</strong></div>
+        <div class="pill"><span class="label">SCORE</span><strong id="score-val">0</strong></div>
+        <div class="pill"><span class="label">TIME</span><strong id="time-val">00:00</strong></div>
+      </div>
+      <div class="hud-center">
+        <div id="zone-label">GREEN HILL — ACT 1</div>
+      </div>
+      <div class="hud-right">
+        <div class="pill"><span class="label">LIVES</span><strong id="lives-val">3</strong></div>
+        <a href="../../index.html" class="icon-btn nav-link">← HUB</a>
+        <button id="mute-btn" class="icon-btn active">SFX: ON</button>
+        <button id="pause-btn" class="icon-btn">PAUSE</button>
+      </div>
+    </div>
+
+    <div id="title-screen" class="overlay">
+      <div class="panel">
+        <div class="eyebrow">HIGH-SPEED MOMENTUM PLATFORMER</div>
+        <h1>SONIC <span>DASH</span></h1>
+        <p class="subtitle">
+          Build momentum across rolling hills, Spin Dash past badniks, hit bounce springs, and protect your Rings to reach the Goal Signpost.
+        </p>
+        <div class="controls-grid">
+          <div class="ctrl"><kbd>A D / ← →</kbd><span>Run</span></div>
+          <div class="ctrl"><kbd>Space / W / ↑</kbd><span>Jump / Homing</span></div>
+          <div class="ctrl"><kbd>S / ↓ (Moving)</kbd><span>Roll Ball</span></div>
+          <div class="ctrl"><kbd>Hold S + Space</kbd><span>Spin Dash</span></div>
+          <div class="ctrl"><kbd>P / Esc</kbd><span>Pause</span></div>
+          <div class="ctrl"><kbd>M</kbd><span>Mute SFX</span></div>
+        </div>
+        <div class="best-line">BEST SCORE: <strong id="best-score-title">0</strong></div>
+        <div class="btn-stack">
+          <button id="start-btn" class="primary-btn">START ACT 1</button>
+          <a href="../../index.html" class="secondary-btn nav-link">← ARCADE HUB</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="pause-screen" class="overlay hidden">
+      <div class="panel compact">
+        <div class="eyebrow">PAUSED</div>
+        <h2>ZONE ON HOLD</h2>
+        <div class="btn-stack">
+          <button id="resume-btn" class="primary-btn">RESUME</button>
+          <button id="restart-btn" class="secondary-btn">RESTART</button>
+          <a href="../../index.html" class="secondary-btn nav-link">← ARCADE HUB</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="end-screen" class="overlay hidden">
+      <div class="panel compact">
+        <div id="end-eyebrow" class="eyebrow">ACT COMPLETE</div>
+        <h2 id="end-title">STAGE CLEAR!</h2>
+        <div class="summary-grid">
+          <div><span>SCORE</span><strong id="final-score">0</strong></div>
+          <div><span>TIME</span><strong id="final-time">00:00</strong></div>
+        </div>
+        <div id="new-record-badge" class="record-badge hidden">NEW HIGH SCORE!</div>
+        <div class="btn-stack">
+          <button id="retry-btn" class="primary-btn">PLAY AGAIN</button>
+          <a href="../../index.html" class="secondary-btn nav-link">← ARCADE HUB</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/game.js"></script>
+</body>
+</html>
