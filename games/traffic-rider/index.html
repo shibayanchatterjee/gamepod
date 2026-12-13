@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRAFFIC RIDER — Highway Moto Weaver</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="game-canvas"></canvas>
+
+    <div id="hud" class="hidden">
+      <div class="hud-left">
+        <div class="pill"><span class="label">SCORE</span><strong id="score-val">0</strong></div>
+        <div class="pill"><span class="label">DISTANCE</span><strong id="dist-val">0.0 km</strong></div>
+        <div id="combo-pill" class="pill combo hidden"><span class="label">NEAR MISS</span><strong id="combo-val">x2</strong></div>
+      </div>
+      <div class="hud-right">
+        <a href="../../index.html" class="icon-btn nav-link">← HUB</a>
+        <button id="mute-btn" class="icon-btn active">SFX: ON</button>
+        <button id="pause-btn" class="icon-btn">PAUSE</button>
+      </div>
+      <div class="hud-bottom-right">
+        <div class="speedo"><span id="speed-val">0</span><small>KM/H</small></div>
+        <div class="boost-track"><div id="boost-fill" class="boost-fill"></div></div>
+      </div>
+      <div id="callout" class="callout hidden">NEAR MISS! +150</div>
+    </div>
+
+    <div id="title-screen" class="overlay">
+      <div class="panel">
+        <div class="eyebrow">FIRST-PERSON HIGHWAY MOTO</div>
+        <h1>TRAFFIC <span>RIDER</span></h1>
+        <p class="subtitle">
+          Split lanes down an endless midnight highway. Overtake cars at full throttle and skim past traffic for Near-Miss combo bonuses.
+        </p>
+        <div class="controls-grid">
+          <div class="ctrl"><kbd>A D / ← →</kbd><span>Lean &amp; Steer</span></div>
+          <div class="ctrl"><kbd>W / ↑</kbd><span>Throttle</span></div>
+          <div class="ctrl"><kbd>S / ↓</kbd><span>Brake</span></div>
+          <div class="ctrl"><kbd>Space / Shift</kbd><span>Wheelie Boost</span></div>
+          <div class="ctrl"><kbd>P / Esc</kbd><span>Pause</span></div>
+          <div class="ctrl"><kbd>M</kbd><span>Mute SFX</span></div>
+        </div>
+        <div class="best-line">BEST SCORE: <strong id="best-score-title">0</strong></div>
+        <div class="btn-stack">
+          <button id="start-btn" class="primary-btn">RIDE OUT</button>
+          <a href="../../index.html" class="secondary-btn nav-link">← ARCADE HUB</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="pause-screen" class="overlay hidden">
+      <div class="panel compact">
+        <div class="eyebrow">PAUSED</div>
+        <h2>BIKE STOPPED</h2>
+        <div class="btn-stack">
+          <button id="resume-btn" class="primary-btn">RESUME</button>
+          <button id="restart-btn" class="secondary-btn">RESTART</button>
+          <a href="../../index.html" class="secondary-btn nav-link">← ARCADE HUB</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="end-screen" class="overlay hidden">
+      <div class="panel compact">
+        <div class="eyebrow danger">WIPEOUT</div>
+        <h2>CRASHED IN TRAFFIC</h2>
+        <div class="summary-grid">
+          <div><span>SCORE</span><strong id="final-score">0</strong></div>
+          <div><span>DISTANCE</span><strong id="final-dist">0.0 km</strong></div>
+        </div>
+        <div id="new-record-badge" class="record-badge hidden">NEW HIGH SCORE!</div>
+        <div class="btn-stack">
+          <button id="retry-btn" class="primary-btn">RIDE AGAIN</button>
+          <a href="../../index.html" class="secondary-btn nav-link">← ARCADE HUB</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/game.js"></script>
+</body>
+</html>

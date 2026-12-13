@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARCADE HUB — Choose Your Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="hub-shell">
+    <header class="hub-header">
+      <div class="eyebrow">HTML5 CANVAS COLLECTION</div>
+      <h1>ARCADE <span>HUB</span></h1>
+      <p>Select a game to launch. Your best scores and track records are saved locally in your browser.</p>
+    </header>
+
+    <main class="games-grid">
+      <a class="game-card card-cyan" href="games/neon-vanguard/index.html">
+        <div class="card-badge">2D TWIN-STICK SURVIVOR</div>
+        <h2>NEON VANGUARD</h2>
+        <p>
+          Pilot an experimental interceptor through escalating alien waves, draft weapon augments on level-up, and defeat Dreadnought bosses.
+        </p>
+        <div class="card-meta">
+          <span>BEST SCORE: <strong id="vanguard-best">0</strong></span>
+          <span class="play-pill">PLAY →</span>
+        </div>
+      </a>
+
+      <a class="game-card card-amber" href="games/apex-drift/index.html">
+        <div class="card-badge">2D TOP-DOWN RACING</div>
+        <h2>APEX DRIFT</h2>
+        <p>
+          Slide through apexes to charge Nitro boost, race 3 AI rivals across two spline circuits, and set new 3-lap track records.
+        </p>
+        <div class="card-meta">
+          <span>BEST RACE: <strong id="drift-best">--:--.--</strong></span>
+          <span class="play-pill">PLAY →</span>
+        </div>
+      </a>
+
+      <a class="game-card card-purple" href="games/neon-tetris/index.html">
+        <div class="card-badge">ARCADE BLOCK PUZZLE</div>
+        <h2>NEON TETRIS</h2>
+        <p>
+          Classic Guideline stacking with a 7-bag randomizer, SRS wall kicks, ghost preview, hold queue, and Back-to-Back Tetris combos.
+        </p>
+        <div class="card-meta">
+          <span>BEST SCORE: <strong id="tetris-best">0</strong></span>
+          <span class="play-pill">PLAY →</span>
+        </div>
+      </a>
+
+      <a class="game-card card-yellow" href="games/neon-pacman/index.html">
+        <div class="card-badge">ARCADE MAZE CHASE</div>
+        <h2>NEON PAC-MAN</h2>
+        <p>
+          Clear every pellet in the 28x31 neon maze, eat Power Orbs to hunt Blinky, Pinky, Inky, and Clyde, and chain ghost combos.
+        </p>
+        <div class="card-meta">
+          <span>BEST SCORE: <strong id="pacman-best">0</strong></span>
+          <span class="play-pill">PLAY →</span>
+        </div>
+      </a>
+
+      <a class="game-card card-green" href="games/neon-golf/index.html">
+        <div class="card-badge">9-HOLE ARCADE PUTTER</div>
+        <h2>MINI GOLF</h2>
+        <p>
+          Drag to aim and set power, bank off walls, ride boost pads, and dodge sand bunkers and water hazards across a 9-hole neon course.
+        </p>
+        <div class="card-meta">
+          <span>BEST ROUND: <strong id="golf-best">--</strong></span>
+          <span class="play-pill">PLAY →</span>
+        </div>
+      </a>
+
+      <a class="game-card card-blue" href="games/sonic-dash/index.html">
+        <div class="card-badge">HIGH-SPEED PLATFORMER</div>
+        <h2>SONIC DASH</h2>
+        <p>
+          Build momentum over rolling hills, Spin Dash and Homing Attack through badniks, hit springs and boost pads, and guard your Rings across 6 Acts — from Green Hill to the spike-laden Starlight Citadel.
+        </p>
+        <div class="card-meta">
+          <span>BEST SCORE: <strong id="sonic-best">0</strong></span>
+          <span class="play-pill">PLAY →</span>
+        </div>
+      </a>
+
+      <a class="game-card card-red" href="games/super-mario/index.html">
+        <div class="card-badge">SIDE-SCROLLING PLATFORMER</div>
+        <h2>SUPER MARIO</h2>
+        <p>
+          Hit ?-blocks for coins and Super Mushrooms, smash bricks, stomp patrolling foes, and slide down the flagpole across 6 levels, from World 1-1 through the 1-4 lava castle to 2-2.
+        </p>
+        <div class="card-meta">
+          <span>BEST SCORE: <strong id="mario-best">0</strong></span>
+          <span class="play-pill">PLAY →</span>
+        </div>
+      </a>
+
+      <a class="game-card card-pink" href="games/traffic-rider/index.html">
+        <div class="card-badge">FIRST-PERSON HIGHWAY MOTO</div>
+        <h2>TRAFFIC RIDER</h2>
+        <p>
+          Split lanes down an endless midnight highway, overtake at full throttle, pop wheelie boosts, and skim past traffic for Near-Miss combos.
+        </p>
+        <div class="card-meta">
+          <span>BEST SCORE: <strong id="rider-best">0</strong></span>
+          <span class="play-pill">PLAY →</span>
+        </div>
+      </a>
+    </main>
+  </div>
+
+  <script>
+    const fmtTime = (sec) => {
+      if (!sec || sec <= 0) return '--:--.--';
+      const mins = Math.floor(sec / 60);
+      const rem = sec % 60;
+      const whole = Math.floor(rem);
+      const ms = Math.floor((rem - whole) * 100);
+      return `${String(mins).padStart(2, '0')}:${String(whole).padStart(2, '0')}.${String(ms).padStart(2, '0')}`;
+    };
+
+    const vanguardBest = Number(localStorage.getItem('neon_vanguard_best_score') || 0);
+    document.getElementById('vanguard-best').textContent = vanguardBest.toLocaleString();
+
+    const midnight = Number(localStorage.getItem('apex_drift_best_midnight') || 0);
+    const serpent = Number(localStorage.getItem('apex_drift_best_serpent') || 0);
+    const bestRace = midnight && serpent ? Math.min(midnight, serpent) : (midnight || serpent);
+    document.getElementById('drift-best').textContent = fmtTime(bestRace);
+
+    const tetrisBest = Number(localStorage.getItem('neon_tetris_best_score') || 0);
+    document.getElementById('tetris-best').textContent = tetrisBest.toLocaleString();
+
+    const pacmanBest = Number(localStorage.getItem('neon_pacman_best_score') || 0);
+    document.getElementById('pacman-best').textContent = pacmanBest.toLocaleString();
+
+    const golfBest = Number(localStorage.getItem('neon_golf_best_score') || 0);
+    document.getElementById('golf-best').textContent = golfBest > 0 ? `${golfBest} strokes` : '--';
+
+    const sonicBest = Number(localStorage.getItem('sonic_dash_best_score') || 0);
+    document.getElementById('sonic-best').textContent = sonicBest.toLocaleString();
+
+    const marioBest = Number(localStorage.getItem('super_mario_best_score') || 0);
+    document.getElementById('mario-best').textContent = marioBest.toLocaleString();
+
+    const riderBest = Number(localStorage.getItem('traffic_rider_best_score') || 0);
+    document.getElementById('rider-best').textContent = riderBest.toLocaleString();
+  </script>
+</body>
+</html>

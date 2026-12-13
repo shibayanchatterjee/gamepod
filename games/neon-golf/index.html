@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MINI GOLF — 9-Hole Neon Course</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="top-bar">
+      <div class="brand">MINI <span>GOLF</span></div>
+      <div class="hud-stats">
+        <div class="stat"><span>HOLE</span><strong id="hole-val">1 / 9</strong></div>
+        <div class="stat"><span>PAR</span><strong id="par-val">2</strong></div>
+        <div class="stat"><span>STROKES</span><strong id="strokes-val">0</strong></div>
+        <div class="stat"><span>TOTAL</span><strong id="total-val">0 (E)</strong></div>
+      </div>
+      <div class="top-actions">
+        <a href="../../index.html" class="icon-btn nav-link">← HUB</a>
+        <button id="mute-btn" class="icon-btn active">SFX: ON</button>
+        <button id="reset-hole-btn" class="icon-btn">RESET</button>
+      </div>
+    </header>
+
+    <main class="course-wrap">
+      <canvas id="game-canvas" width="900" height="540"></canvas>
+      <div id="callout" class="callout hidden">BIRDIE!</div>
+
+      <div id="start-overlay" class="overlay">
+        <div class="panel">
+          <div class="eyebrow">9-HOLE ARCADE PUTTER</div>
+          <h2>MINI <span>GOLF</span></h2>
+          <p>Drag anywhere from the ball to aim and set shot power. Bank off walls, ride boost pads, and dodge sand traps and water hazards across 9 holes.</p>
+          <div class="best-line">BEST 9-HOLE SCORE: <strong id="best-start">--</strong></div>
+          <button id="start-btn" class="primary-btn">TEE OFF</button>
+        </div>
+      </div>
+
+      <div id="end-overlay" class="overlay hidden">
+        <div class="panel">
+          <div class="eyebrow">CLUBHOUSE SCORECARD</div>
+          <h2>ROUND COMPLETE!</h2>
+          <div class="scorecard">
+            <div><span>TOTAL STROKES</span><strong id="final-strokes">0</strong></div>
+            <div><span>VS PAR</span><strong id="final-par">E</strong></div>
+          </div>
+          <div id="new-record-badge" class="record-badge hidden">NEW COURSE RECORD!</div>
+          <div class="btn-stack">
+            <button id="retry-btn" class="primary-btn">PLAY AGAIN</button>
+            <a href="../../index.html" class="secondary-btn nav-link">← ARCADE HUB</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="src/game.js"></script>
+</body>
+</html>

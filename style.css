@@ -1,0 +1,186 @@
+:root {
+  --bg: #050814;
+  --panel: rgba(13, 19, 40, 0.9);
+  --cyan: #38f2ff;
+  --amber: #ffbe3b;
+  --purple: #c084fc;
+  --text: #eef6ff;
+  --muted: #8ea4c8;
+  --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  min-height: 100%;
+  background: radial-gradient(circle at 50% 20%, #131f47 0%, #050814 72%);
+  color: var(--text);
+  font-family: var(--font);
+}
+
+.hub-shell {
+  min-height: 100vh;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 48px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 36px;
+}
+
+.hub-header {
+  text-align: center;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  color: var(--cyan);
+  margin-bottom: 10px;
+}
+
+.hub-header h1 {
+  font-size: clamp(38px, 6vw, 58px);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+}
+
+.hub-header h1 span {
+  color: var(--cyan);
+  text-shadow: 0 0 24px rgba(56, 242, 255, 0.55);
+}
+
+.hub-header p {
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 580px;
+  margin: 0 auto;
+  line-height: 1.55;
+}
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.game-card {
+  text-decoration: none;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.55);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.game-card:hover {
+  transform: translateY(-6px);
+}
+
+.card-cyan:hover {
+  border-color: var(--cyan);
+  box-shadow: 0 20px 55px rgba(56, 242, 255, 0.2);
+}
+
+.card-amber:hover {
+  border-color: var(--amber);
+  box-shadow: 0 20px 55px rgba(255, 190, 59, 0.2);
+}
+
+.card-purple:hover {
+  border-color: var(--purple);
+  box-shadow: 0 20px 55px rgba(192, 132, 252, 0.22);
+}
+
+.card-yellow:hover {
+  border-color: #ffe03b;
+  box-shadow: 0 20px 55px rgba(255, 224, 59, 0.22);
+}
+
+.card-badge {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+.card-cyan .card-badge { color: var(--cyan); }
+.card-amber .card-badge { color: var(--amber); }
+.card-purple .card-badge { color: var(--purple); }
+.card-yellow .card-badge { color: #ffe03b; }
+
+.game-card h2 {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+}
+
+.game-card p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.55;
+  flex: 1;
+}
+
+.card-meta {
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.card-meta strong {
+  color: var(--text);
+}
+
+.play-pill {
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.card-cyan .play-pill { background: rgba(56, 242, 255, 0.18); color: var(--cyan); }
+.card-amber .play-pill { background: rgba(255, 190, 59, 0.18); color: var(--amber); }
+.card-purple .play-pill { background: rgba(192, 132, 252, 0.2); color: var(--purple); }
+.card-yellow .play-pill { background: rgba(255, 224, 59, 0.18); color: #ffe03b; }
+
+.card-green:hover { border-color: #4ade80; box-shadow: 0 20px 55px rgba(74, 222, 128, 0.2); }
+.card-blue:hover { border-color: #60a5fa; box-shadow: 0 20px 55px rgba(96, 165, 250, 0.24); }
+.card-red:hover { border-color: #ff4d5e; box-shadow: 0 20px 55px rgba(255, 77, 94, 0.22); }
+
+.card-green .card-badge { color: #4ade80; }
+.card-blue .card-badge { color: #60a5fa; }
+.card-red .card-badge { color: #ff4d5e; }
+.card-pink .card-badge { color: #f472b6; }
+
+.card-green .play-pill { background: rgba(74, 222, 128, 0.18); color: #4ade80; }
+.card-blue .play-pill { background: rgba(96, 165, 250, 0.18); color: #60a5fa; }
+.card-red .play-pill { background: rgba(255, 77, 94, 0.18); color: #ff4d5e; }
+.card-pink .play-pill { background: rgba(244, 114, 182, 0.16); color: #f472b6; }
+
+.card-pink:hover { border-color: #f472b6; box-shadow: 0 20px 55px rgba(244, 114, 182, 0.22); }
+
+@media (max-width: 720px) {
+  .games-grid {
+    grid-template-columns: 1fr;
+  }
+}

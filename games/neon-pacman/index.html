@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEON PAC-MAN — Arcade Maze Chase</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="top-bar">
+      <div class="brand">NEON <span>PAC-MAN</span></div>
+      <div class="hud-stats">
+        <div class="stat"><span>SCORE</span><strong id="score-val">0</strong></div>
+        <div class="stat"><span>BEST</span><strong id="best-val">0</strong></div>
+        <div class="stat"><span>LEVEL</span><strong id="level-val">1</strong></div>
+        <div class="stat"><span>LIVES</span><strong id="lives-val">3</strong></div>
+      </div>
+      <div class="top-actions">
+        <a href="../../index.html" class="icon-btn nav-link">← HUB</a>
+        <button id="mute-btn" class="icon-btn active">SFX: ON</button>
+        <button id="pause-btn" class="icon-btn">PAUSE</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="game-canvas" width="560" height="620"></canvas>
+
+      <div id="status-banner" class="status-banner hidden">READY!</div>
+
+      <!-- Start Overlay -->
+      <div id="start-overlay" class="overlay">
+        <div class="panel">
+          <div class="eyebrow">ARCADE MAZE CHASE</div>
+          <h2>NEON <span>PAC-MAN</span></h2>
+          <p>
+            Clear every pellet in the maze, grab Power Orbs to turn the tables on Blinky, Pinky, Inky, and Clyde, and chain ghost combos.
+          </p>
+          <div class="controls-row">
+            <span><kbd>W A S D</kbd> or <kbd>Arrow Keys</kbd> Move</span>
+            <span><kbd>P</kbd> / <kbd>Esc</kbd> Pause</span>
+            <span><kbd>M</kbd> Mute</span>
+          </div>
+          <div class="best-line">HIGH SCORE: <strong id="best-start">0</strong></div>
+          <button id="start-btn" class="primary-btn">INSERT COIN / START</button>
+        </div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div id="pause-overlay" class="overlay hidden">
+        <div class="panel compact">
+          <div class="eyebrow">PAUSED</div>
+          <h2>MAZE ON HOLD</h2>
+          <div class="btn-stack">
+            <button id="resume-btn" class="primary-btn">RESUME</button>
+            <button id="restart-pause-btn" class="secondary-btn">RESTART</button>
+            <a href="../../index.html" class="secondary-btn nav-link">← ARCADE HUB</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game Over Overlay -->
+      <div id="gameover-overlay" class="overlay hidden">
+        <div class="panel compact">
+          <div class="eyebrow danger">GAME OVER</div>
+          <h2>MAZE CLEARED? NOPE</h2>
+          <div class="go-grid">
+            <div><span>FINAL SCORE</span><strong id="final-score">0</strong></div>
+            <div><span>LEVEL REACHED</span><strong id="final-level">1</strong></div>
+          </div>
+          <div id="new-record-badge" class="record-badge hidden">NEW HIGH SCORE!</div>
+          <div class="btn-stack">
+            <button id="retry-btn" class="primary-btn">PLAY AGAIN</button>
+            <a href="../../index.html" class="secondary-btn nav-link">← ARCADE HUB</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="src/game.js"></script>
+</body>
+</html>
